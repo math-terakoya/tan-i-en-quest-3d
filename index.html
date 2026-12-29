@@ -403,7 +403,7 @@ eq:{n:'コウテンダマ',col:[.3,.75,.75],gen(boss){const f=pick(['sin','cos']
  ans:M(`${f} ${TH} ＝ ${vH(v)}`),
  demo(){Scene.fig({tap:[],sel:[],lines:[{fn:f,v,t:vH(v)}],marks:S.map(u=>({t:rad(u),c:[1,.84,.25],r:.12}))})}}}},
 eqr:{n:'ギャクコウテン',col:[.6,.85,.4],gen(){const f=pick(['sin','cos']),o=f==='sin'?'cos':'sin',v=pick(EV),S=sols(f,v),e=(g,w)=>M(`${g} ${TH} ＝ ${vH(w)}`);return{key:'eqr'+f+Math.round(v*100),bt:rad(S[0]),
- fig:{...base,pt:0,marks:S.map(u=>({t:rad(u),c:[1,.84,.25],r:.12}))},cols:2,
+ fig:{...base,pt:0,pts:PTS,marks:S.map(u=>({t:rad(u),c:[1,.84,.25],r:.13}))},cols:2,
  q:`黄色い 点が 解に なる 方程式は？`,
  opts:uniq([[e(f,v),true],[e(o,v),false],[e(f,-v),false],[e(f,sw(v)),false],[e(o,-v),false],[e(o,sw(v)),false],[e(f,.5),false],[e(o,.5),false]],4),
  hint:'まず、2つの 点の 高さが 同じか、左右の 位置が 同じかを 見る。',
