@@ -161,7 +161,7 @@ function figure(T){
  for(const k of [].concat(f.sel??[])){const p=P3(k*PI/12);seg([0,CY,zc],p,.016,W);dot(p,.12,YE)}
  for(const q of f.quads||[]){const a0=(q-1)*PI/2;for(let i=1;i<12;i++){const t=a0+i*PI/24;seg([0,CY,zc],[R0*Math.cos(t),CY+R0*Math.sin(t),zc],.012,[1,.78,.3])}}
  for(const a of f.arcs||[]){const a0=a.a+.1,a1=a.b-.1,n=Math.max(2,Math.ceil((a1-a0)/.1));for(let i=0;i<n;i++)seg(P3(a0+(a1-a0)*i/n),P3(a0+(a1-a0)*(i+1)/n),.04,a.c)}
- for(const l of f.lines||[]){const e=R0*1.22,p=l.fn==='sin'?[[-e,CY+l.v*R0,zc],[e,CY+l.v*R0,zc]]:[[l.v*R0,CY-e,zc],[l.v*R0,CY+e,zc]];seg(p[0],p[1],.018,YE);if(l.t&&Math.abs(l.v)<.99){const g=l.v<0?-1:1;if(l.fn==='sin')lab(l.t,[0,CY+l.v*R0,zc],[-1,.7*g,0],'#ffd75e',{});else lab(l.t,[l.v*R0,CY,zc],[.6*g,-1,0],'#ffd75e',{})}}
+ for(const l of f.lines||[]){const e=R0*1.13,p=l.fn==='sin'?[[-e,CY+l.v*R0,zc],[e,CY+l.v*R0,zc]]:[[l.v*R0,CY-e,zc],[l.v*R0,CY+e,zc]];seg(p[0],p[1],.018,YE);if(l.t&&Math.abs(l.v)<.99&&Math.abs(l.v)>.01)lab(l.t,p[l.fn==='sin'?1:0],l.fn==='sin'?[1,0,0]:[0,-1,0],'#ffd75e',{})}
  if(f.ang&&Math.abs(th)>.01){const n=Math.ceil(Math.abs(th)/.13),rr=t=>.3+.045*Math.abs(t)/PI,q=t=>[rr(t)*Math.cos(t),CY+rr(t)*Math.sin(t),zc];for(let i=0;i<n;i++)seg(q(th*i/n),q(th*(i+1)/n),.014,YE)}
  if(f.chord){const p=P3(f.chord[0]),q=P3(f.chord[1]);seg(p,q,.012,W)}
  const pt=(g,z)=>{const p=P3(th,g),o=[0,CY,z],b=[p[0],CY,z];seg(o,p,.016,W);
@@ -420,7 +420,7 @@ iq:{n:'コダマ',col:[.85,.55,.3],gen(){const g=iqG(),{f,v,s,st}=g,nm=f==='sin'
  demo(){Scene.fig({arcs:[{...g.ans,c:s>0?OR:BU}],marks:g.S.map(u=>({t:rad(u),open:st,r:.13}))})}}}},
 iqr:{n:'ギャクコダマ',col:[.7,.45,.85],gen(){const g=iqG(),{f,v,s,st}=g;return{key:'iqr'+g.key,bt:g.mid,
  fig:{...base,pt:0,lines:[{fn:f,v,t:vH(v)}],arcs:[{...g.ans,c:OR}],marks:g.S.map(u=>({t:rad(u),open:st,r:.13}))},cols:2,
- q:`${M(TH)} の 点が、オレンジの 弧の 上に ある。\nこれを 表す 不等式は？`,
+ q:'オレンジの 弧を 表す 不等式は？',
  opts:shuf([[s,st],[-s,st],[s,!st],[-s,!st]].map(([a,b])=>[iqS(f,v,a,b),a===s&&b===st])),
  hint:`まず、弧が 線より ${f==='sin'?'上か 下か':'右か 左か'}を 見る。`,
  why:`弧は 線より ${f==='sin'?(s>0?'上':'下'):(s>0?'右':'左')}なので、${M(f+' '+TH)} が ${s>0?'大きい':'小さい'} ほう。\n交点が ${st?'○ なので、等号は つかない。':'● なので、等号が つく。'}`,
